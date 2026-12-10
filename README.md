@@ -59,6 +59,40 @@ The systolic blood pressure boxplot is created in `R/create_figure.R`.
 
 Both scripts are called by `report.Rmd`, which displays their results in the final report.
 
+## Running the Project with Docker
+
+### Build the Docker Image
+
+To build the Docker image locally, clone this repository and navigate to the project directory. Run:
+
+```bash
+docker build -t nrivas825/maternal-health-risk-analysis:latest .
+```
+
+### Docker Hub Image
+
+The public Docker image is available on Docker Hub:
+
+[https://hub.docker.com/r/nrivas825/maternal-health-risk-analysis](https://hub.docker.com/r/nrivas825/maternal-health-risk-analysis)
+
+### Generate the Report Using Docker
+
+You do not need to build the image locally to generate the report. First, pull the public image:
+
+```bash
+docker pull nrivas825/maternal-health-risk-analysis:latest
+```
+
+Then run the following command from the project directory:
+
+```bash
+make docker-run
+```
+
+This Makefile target runs the Docker container and mounts the local `report/` directory to `/project/report` inside the container. The container automatically renders `report.Rmd` into an HTML report. The generated file, `maternal_health_risk_report.html`, is saved in the local `report/` directory.
+
+The container is automatically removed after execution.
+
 ## Data Source
 
 The dataset is available through Kaggle:

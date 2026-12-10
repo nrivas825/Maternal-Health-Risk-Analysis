@@ -8,3 +8,7 @@ clean:
 	
 install:
 	Rscript -e 'renv::restore()'
+	
+docker-run:
+	mkdir -p report
+	docker run --rm -v "$(CURDIR)/report:/project/report" nrivas825/maternal-health-risk-analysis:latest
