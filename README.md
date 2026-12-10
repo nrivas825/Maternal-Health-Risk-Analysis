@@ -77,21 +77,23 @@ The public Docker image is available on Docker Hub:
 
 ### Generate the Report Using Docker
 
-You do not need to build the image locally to generate the report. First, pull the public image:
+The Docker image can be pulled directly from Docker Hub, so building the image locally is not required to generate the report.
+
+First, pull the public image:
 
 ```bash
 docker pull nrivas825/maternal-health-risk-analysis:latest
 ```
 
-Then run the following command from the project directory:
+Then, from the project directory, run:
 
 ```bash
 make docker-run
 ```
 
-This Makefile target runs the Docker container and mounts the local `report/` directory to `/project/report` inside the container. The container automatically renders `report.Rmd` into an HTML report. The generated file, `maternal_health_risk_report.html`, is saved in the local `report/` directory.
+This Makefile target creates a local `report/` directory if one does not already exist, runs the Docker container, and mounts the local `report/` directory to `/project/report` inside the container. The container automatically renders `report.Rmd` into an HTML report named `maternal_health_risk_report.html`.
 
-The container is automatically removed after execution.
+The generated report is saved in the local `report/` directory. The container is automatically removed after execution.
 
 ## Data Source
 
