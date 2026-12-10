@@ -1,3 +1,4 @@
+.PHONY: all report clean install docker-run
 all: report
 
 report:
